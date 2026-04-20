@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosario Interactivo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="title">Santo Rosario</h1>
+            <p class="subtitle" id="misterio-dia">Cargando misterios del día...</p>
+        </header>
+        
+        <main class="rosary-container">
+            <div id="visual-rosary" class="visual-rosary">
+                <!-- Las cuentas del rosario se renderizarán aquí -->
+            </div>
+            
+            <section class="glass-panel" id="oracion-panel">
+                <h2 id="paso-titulo">Iniciando...</h2>
+                <div class="oracion-content">
+                    <p id="paso-texto">Preparando el rosario para ti.</p>
+                </div>
+            </section>
+            
+            <nav class="controls">
+                <button id="btn-prev" class="btn" disabled>Anterior</button>
+                <button id="btn-next" class="btn">Comenzar</button>
+            </nav>
+        </main>
+        
+        <div class="mode-toggle">
+            <label>
+                <input type="checkbox" id="modo-principiante" checked> Modo Principiante
+            </label>
+        </div>
+    </div>
+    
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
