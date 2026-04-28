@@ -1,171 +1,602 @@
+/* ============================================================
+   ROSARIO INTERACTIVO — Layout 100vh + Temas Premium
+   ============================================================ */
+
+/* ── TEMA 1: Noche Celestial (Default) ── */
+:root,
+[data-theme="noche-celestial"] {
+    --bg-color-start:    #0b132b;
+    --bg-color-end:      #1c2541;
+    --accent:            #f5d061;
+    --accent-glow:       rgba(245, 208, 97, 0.6);
+    --accent-hover:      #ffe38a;
+    --text-primary:      #ffffff;
+    --text-secondary:    #a0aab2;
+    --glass-bg:          rgba(28, 37, 65, 0.4);
+    --glass-border:      rgba(255, 255, 255, 0.1);
+    --bead-inactive:     #a0aab2;
+    --bead-father:       #ffffff;
+    --btn-text:          #0b132b;
+    --overlay-end:       #0b132b;
+    --topbar-bg:         rgba(11, 19, 43, 0.7);
+}
+
+/* ── TEMA 2: Rosa Mística ── */
+[data-theme="rosa-mistica"] {
+    --bg-color-start:    #1a0a1e;
+    --bg-color-end:      #2d1b36;
+    --accent:            #e8a0bf;
+    --accent-glow:       rgba(232, 160, 191, 0.5);
+    --accent-hover:      #f4c4da;
+    --text-primary:      #faf0f5;
+    --text-secondary:    #b098a4;
+    --glass-bg:          rgba(45, 27, 54, 0.45);
+    --glass-border:      rgba(232, 160, 191, 0.12);
+    --bead-inactive:     #b098a4;
+    --bead-father:       #faf0f5;
+    --btn-text:          #1a0a1e;
+    --overlay-end:       #1a0a1e;
+    --topbar-bg:         rgba(26, 10, 30, 0.7);
+}
+
+/* ── TEMA 3: Pergamino Sagrado ── */
+[data-theme="pergamino-sagrado"] {
+    --bg-color-start:    #f5efe6;
+    --bg-color-end:      #e8ddd0;
+    --accent:            #8b6914;
+    --accent-glow:       rgba(139, 105, 20, 0.4);
+    --accent-hover:      #a37f1c;
+    --text-primary:      #2c1810;
+    --text-secondary:    #7a6b5d;
+    --glass-bg:          rgba(255, 252, 245, 0.55);
+    --glass-border:      rgba(139, 105, 20, 0.15);
+    --bead-inactive:     #c4b9a8;
+    --bead-father:       #5a4a32;
+    --btn-text:          #f5efe6;
+    --overlay-end:       #f5efe6;
+    --topbar-bg:         rgba(245, 239, 230, 0.75);
+}
+
+/* ── Tipografías ── */
 :root {
-    --bg-color-start: #0b132b;
-    --bg-color-end: #1c2541;
-    --accent-gold: #f5d061;
-    --accent-gold-glow: rgba(245, 208, 97, 0.6);
-    --text-primary: #ffffff;
-    --text-secondary: #a0aab2;
-    --glass-bg: rgba(28, 37, 65, 0.4);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Inter', sans-serif;
 }
 
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+html, body {
+    height: 100%;
+    overflow: hidden; /* Sin scroll — todo cabe en viewport */
+}
+
 body {
     background: linear-gradient(135deg, var(--bg-color-start) 0%, var(--bg-color-end) 100%);
     color: var(--text-primary);
     font-family: var(--font-body);
-    min-height: 100vh;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
+    flex-direction: column;
+    transition: background 0.8s ease, color 0.5s ease;
 }
 
+/* ============================================================
+   BARRA SUPERIOR FIJA
+   ============================================================ */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s ease, border-color 0.4s ease, opacity 0.4s ease;
+    opacity: 0.3;
+}
+
+.top-bar:hover,
+.top-bar.menu-open {
+    background: var(--topbar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    opacity: 1;
+}
+
+/* Botón ⚙ — oculto en desktop, visible en móvil */
+.settings-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.settings-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+    transform: rotate(90deg);
+}
+
+/* Contenedor de controles — inline en desktop */
+.top-bar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+/* Separador visual entre toggles y acciones */
+.top-bar-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--glass-border);
+    margin: 0 4px;
+    flex-shrink: 0;
+}
+
+/* ── Pastillas de Toggle (compactas) ── */
+.toggle-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.toggle-pill:hover {
+    color: var(--accent);
+    border-color: var(--glass-border);
+    background: var(--glass-bg);
+}
+
+.toggle-pill input[type="checkbox"] {
+    display: none;
+}
+
+.toggle-pill:has(input:checked) {
+    color: var(--text-primary);
+    border-color: var(--glass-border);
+    background: var(--glass-bg);
+}
+
+.toggle-pill:has(input:not(:checked)) span {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+/* ── Botón Reiniciar (ícono compacto) ── */
+.btn-icon {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.btn-icon:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--glass-bg);
+    box-shadow: 0 0 12px var(--accent-glow);
+    transform: rotate(-180deg);
+}
+
+/* ── Selector de Tema ── */
+.theme-selector {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 5px 26px 5px 10px;
+    border-radius: 16px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23a0aab2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 10px 6px;
+}
+
+.theme-selector:hover,
+.theme-selector:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    outline: none;
+}
+
+.theme-selector option {
+    background: #1c2541;
+    color: #ffffff;
+    padding: 8px;
+}
+
+/* ============================================================
+   CONTENEDOR PRINCIPAL — 100vh SIN SCROLL
+   ============================================================ */
 .app-container {
     width: 100%;
     max-width: 600px;
     height: 100vh;
-    padding: 2rem;
+    margin: 0 auto;
+    padding: 56px 1.5rem 1rem 1.5rem;
     display: flex;
     flex-direction: column;
     position: relative;
+    z-index: 1;
+    gap: 0.5rem;
 }
 
+/* La parte superior (header + beads) se mantiene arriba,
+   el espacio central queda libre para la imagen,
+   panel + botones se pegan abajo */
+.app-header {
+    flex-shrink: 0;
+}
+.visual-rosary {
+    flex-shrink: 0;
+}
+.glass-panel {
+    margin-top: auto; /* empuja panel + botones al fondo */
+}
+
+/* ============================================================
+   SISTEMA DE DOBLE IMAGEN — CROSSFADE
+   ============================================================ */
+.bg-image-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 2.5s ease-in-out;
+    pointer-events: none;
+}
+
+.bg-image.active {
+    opacity: 0.25;
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at center, transparent 30%, var(--overlay-end) 85%),
+        linear-gradient(to bottom, transparent 40%, var(--overlay-end) 95%);
+    pointer-events: none;
+    transition: background 0.8s ease;
+}
+
+@keyframes ken-burns {
+    0%   { transform: scale(1.0); }
+    50%  { transform: scale(1.08); }
+    100% { transform: scale(1.0); }
+}
+
+@keyframes celestial-flash {
+    0% { 
+        filter: brightness(3) contrast(1.2) sepia(0.5); 
+        transform: scale(1.1); 
+        opacity: 0; 
+    }
+    40% { 
+        filter: brightness(1.5) contrast(1.1) sepia(0.2); 
+        opacity: 0.8; 
+    }
+    100% { 
+        filter: brightness(1) contrast(1) sepia(0); 
+        transform: scale(1.0); 
+        opacity: 0.25; 
+    }
+}
+
+.bg-image.active {
+    animation: ken-burns 25s ease-in-out infinite;
+}
+
+.bg-image.celestial-reveal {
+    animation: celestial-flash 4s cubic-bezier(0.25, 1, 0.5, 1) forwards, ken-burns 25s ease-in-out infinite 4s !important;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
 .app-header {
     text-align: center;
-    margin-bottom: 2rem;
 }
 
 .title {
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     letter-spacing: 1px;
-    margin-bottom: 0.5rem;
-    color: var(--accent-gold);
-    text-shadow: 0 0 10px var(--accent-gold-glow);
+    margin-bottom: 0.3rem;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
+    transition: color 0.5s ease, text-shadow 0.5s ease;
 }
 
 .subtitle {
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--text-secondary);
     font-weight: 400;
+    transition: color 0.5s ease;
 }
 
-.rosary-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
+/* ── Barra de Progreso ── */
+.progress-container {
+    width: 50%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    margin: 0.8rem auto 0 auto;
+    overflow: hidden;
 }
 
+[data-theme="pergamino-sagrado"] .progress-container {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    transition: width 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.5s ease;
+    border-radius: 6px;
+}
+
+/* ============================================================
+   CUENTAS VISUALES
+   ============================================================ */
 .visual-rosary {
     width: 100%;
-    height: 100px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
+    padding: 0 0.5rem;
+    flex-shrink: 0;
+    min-height: 60px;
 }
 
 .bead {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: var(--text-secondary);
-    opacity: 0.3;
-    transition: all 0.4s ease;
+    background-color: var(--bead-inactive);
+    opacity: 0.25;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.5);
+}
+
+@keyframes pulse-glow {
+    0%   { transform: scale(1.3); box-shadow: 0 0 15px var(--accent-glow), inset -2px -2px 5px rgba(0,0,0,0.3); }
+    50%  { transform: scale(1.45); box-shadow: 0 0 25px var(--accent-glow), inset -2px -2px 7px rgba(0,0,0,0.4); }
+    100% { transform: scale(1.3); box-shadow: 0 0 15px var(--accent-glow), inset -2px -2px 5px rgba(0,0,0,0.3); }
+}
+
+@keyframes pulse-glow-father {
+    0%   { transform: scale(1.2); box-shadow: 0 0 20px var(--accent-glow); }
+    50%  { transform: scale(1.3); box-shadow: 0 0 30px var(--accent-glow); }
+    100% { transform: scale(1.2); box-shadow: 0 0 20px var(--accent-glow); }
 }
 
 .bead.active {
-    background-color: var(--accent-gold);
-    box-shadow: 0 0 15px var(--accent-gold-glow);
+    background-color: var(--accent);
     opacity: 1;
-    transform: scale(1.3);
+    animation: pulse-glow 2s infinite ease-in-out;
+    z-index: 10;
 }
 
 .bead.our-father {
-    width: 16px;
-    height: 16px;
-    background-color: var(--text-primary);
+    width: 18px;
+    height: 18px;
+    background-color: var(--bead-father);
 }
 
 .bead.our-father.active {
-    background-color: #fff;
-    box-shadow: 0 0 20px rgba(255,255,255,0.8);
+    background-color: var(--accent);
+    opacity: 1;
+    animation: pulse-glow-father 2s infinite ease-in-out;
+    z-index: 10;
 }
 
+.bead.cross {
+    width: 18px;
+    height: 30px;
+    border-radius: 4px;
+    background-color: var(--accent);
+    clip-path: polygon(20% 0%, 80% 0%, 80% 20%, 100% 20%, 100% 40%, 80% 40%, 80% 100%, 20% 100%, 20% 40%, 0% 40%, 0% 20%, 20% 20%);
+    opacity: 0.4;
+}
+
+.bead.cross.active {
+    opacity: 1;
+    animation: pulse-glow 2s infinite ease-in-out;
+    z-index: 10;
+}
+
+/* ============================================================
+   PANEL DE CRISTAL — COMPACTO, FLOTANTE AL FONDO
+   ============================================================ */
 .glass-panel {
     background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     border-radius: 20px;
-    padding: 2rem;
+    padding: 1.2rem 1.5rem;
     width: 100%;
     text-align: center;
-    min-height: 250px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    transition: opacity 0.4s ease, transform 0.4s ease;
+    flex-shrink: 0;
+    max-height: 35vh; /* Máximo 35% del viewport — deja 65% para la imagen */
+    overflow-y: auto;
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.5s ease,
+                border-color 0.5s ease;
+}
+
+/* Scrollbar sutil dentro del panel si el texto es largo */
+.glass-panel::-webkit-scrollbar {
+    width: 4px;
+}
+.glass-panel::-webkit-scrollbar-thumb {
+    background: var(--accent-glow);
+    border-radius: 4px;
+}
+
+/* Indicador de scroll: degradado sutil en la parte inferior del panel */
+.glass-panel::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(to top, var(--glass-bg), transparent);
+    pointer-events: none;
+    flex-shrink: 0;
 }
 
 .glass-panel.fade-out {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(15px);
+    filter: blur(4px);
 }
 
 .glass-panel h2 {
     font-family: var(--font-heading);
-    color: var(--accent-gold);
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+    transition: color 0.5s ease;
+    flex-shrink: 0;
+}
+
+.oracion-content {
+    flex: 1;
+    min-height: 0;
 }
 
 .oracion-content p {
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.5;
     font-weight: 300;
     white-space: pre-line;
 }
 
+/* ============================================================
+   BOTONES DE NAVEGACIÓN
+   ============================================================ */
 .controls {
     display: flex;
     gap: 1rem;
     width: 100%;
     justify-content: center;
-    margin-top: 1rem;
+    flex-shrink: 0;
+    padding: 0.3rem 0;
 }
 
 .btn {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--glass-border);
     color: var(--text-primary);
-    padding: 12px 24px;
+    padding: 10px 22px;
     border-radius: 30px;
     font-family: var(--font-heading);
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.3s ease;
+}
+
+[data-theme="pergamino-sagrado"] .btn {
+    background: rgba(0, 0, 0, 0.04);
 }
 
 .btn:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.15);
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+[data-theme="pergamino-sagrado"] .btn:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--btn-text);
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease, background 0.5s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    box-shadow: 0 5px 20px var(--accent-glow);
 }
 
 .btn:disabled {
@@ -175,15 +606,445 @@ body {
     box-shadow: none;
 }
 
-.mode-toggle {
-    position: absolute;
-    bottom: 2rem;
+/* ============================================================
+   LUZ DIVINA DE FONDO (efecto ambiental)
+   ============================================================ */
+.app-container::before {
+    content: '';
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    opacity: 0.1;
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+    transition: background 0.5s ease;
 }
 
-.mode-toggle input {
-    margin-right: 5px;
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+
+/* Pantallas pequeñas (móviles) */
+@media (max-width: 600px) {
+    /* Mostrar botón ⚙ */
+    .settings-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Controles se convierten en panel desplegable */
+    .top-bar {
+        flex-wrap: nowrap;
+        padding: 6px 10px;
+        opacity: 1; /* siempre visible el ⚙ en móvil */
+        background: transparent;
+    }
+    .top-bar:hover {
+        background: transparent;
+        backdrop-filter: none;
+        border-bottom-color: transparent;
+    }
+    .top-bar.menu-open {
+        background: transparent;
+    }
+    
+    .top-bar-controls {
+        display: none; /* ocultos por defecto */
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: auto;
+        width: auto;
+        min-width: 220px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 14px;
+        background: var(--topbar-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        animation: slideDown 0.3s ease;
+    }
+    
+    .top-bar-controls.open {
+        display: flex;
+    }
+    
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Separador horizontal en móvil */
+    .top-bar-divider {
+        width: 100%;
+        height: 1px;
+        margin: 4px 0;
+    }
+    
+    /* Pastillas con texto completo en el dropdown */
+    .toggle-pill {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+        justify-content: flex-start;
+    }
+    
+    .theme-selector {
+        font-size: 0.8rem;
+        padding: 8px 28px 8px 12px;
+        width: 100%;
+    }
+    
+    .btn-icon {
+        align-self: flex-start;
+    }
+    .app-container {
+        padding: 52px 1rem 0.5rem 1rem;
+    }
+    .title {
+        font-size: 1.6rem;
+    }
+    .subtitle {
+        font-size: 0.85rem;
+    }
+    .bead {
+        width: 10px;
+        height: 10px;
+    }
+    .bead.our-father {
+        width: 14px;
+        height: 14px;
+    }
+    .bead.cross {
+        width: 14px;
+        height: 24px;
+    }
+    .visual-rosary {
+        gap: 7px;
+        min-height: 50px;
+    }
+    .glass-panel {
+        padding: 1rem;
+        border-radius: 16px;
+        max-height: 38vh;
+    }
+    .glass-panel h2 { font-size: 1.1rem; }
+    .oracion-content p { font-size: 0.9rem; line-height: 1.4; }
+    .btn { padding: 8px 18px; font-size: 0.85rem; }
 }
+
+/* Pantallas grandes (desktop wide) */
+@media (min-width: 1200px) {
+    .app-container {
+        max-width: 650px;
+    }
+    .title {
+        font-size: 2.4rem;
+    }
+}
+
+/* Pantallas muy cortas (landscape en móvil) */
+@media (max-height: 650px) {
+    .app-header { margin-bottom: 0; }
+    .title { font-size: 1.4rem; }
+    .subtitle { font-size: 0.75rem; }
+    .progress-container { margin-top: 0.4rem; }
+    .visual-rosary { min-height: 40px; gap: 6px; }
+    .bead { width: 8px; height: 8px; }
+    .bead.our-father { width: 12px; height: 12px; }
+    .bead.cross { width: 12px; height: 20px; }
+    .glass-panel { padding: 0.8rem; border-radius: 14px; max-height: 30vh; }
+    .glass-panel h2 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .oracion-content p { font-size: 0.85rem; line-height: 1.3; }
+    .btn { padding: 6px 16px; font-size: 0.8rem; }
+    .controls { padding: 0; }
+}
+
+/* ============================================================
+   SISTEMA DE DONACIONES (MODAL)
+   ============================================================ */
+.glass-modal {
+    margin: auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+    color: var(--text-primary);
+    max-width: 90%;
+    width: 450px;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    animation: fadeInBackdrop 0.4s ease forwards;
+}
+
+.glass-modal[open] {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@keyframes fadeInBackdrop {
+    from { background: rgba(0,0,0,0); }
+    to { background: rgba(0,0,0,0.6); }
+}
+
+.modal-content {
+    padding: 2rem;
+    position: relative;
+    text-align: center;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--accent);
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.modal-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.donation-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-donate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* Estilo PayPal */
+.btn-paypal {
+    background: rgba(0, 112, 186, 0.15);
+    color: #4db8ff;
+    border-color: rgba(0, 112, 186, 0.3);
+}
+.btn-paypal:hover {
+    background: rgba(0, 112, 186, 0.3);
+    border-color: #0070ba;
+    box-shadow: 0 0 15px rgba(0, 112, 186, 0.4);
+    transform: translateY(-2px);
+}
+[data-theme="pergamino-sagrado"] .btn-paypal {
+    color: #0070ba;
+}
+
+/* Estilo Nequi */
+.btn-nequi {
+    background: rgba(162, 0, 255, 0.15);
+    color: #d898ff;
+    border-color: rgba(162, 0, 255, 0.3);
+}
+.btn-nequi:hover {
+    background: rgba(162, 0, 255, 0.3);
+    border-color: #a200ff;
+    box-shadow: 0 0 15px rgba(162, 0, 255, 0.4);
+    transform: translateY(-2px);
+}
+[data-theme="pergamino-sagrado"] .btn-nequi {
+    color: #a200ff;
+}
+
+.nequi-details {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: -4px;
+    border: 1px solid var(--glass-border);
+    animation: slideDownNequi 0.3s ease;
+    display: none; /* Hide by default, JS handles it */
+}
+[data-theme="pergamino-sagrado"] .nequi-details {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.nequi-details.active {
+    display: block;
+}
+
+@keyframes slideDownNequi {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.nequi-number {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-copy {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-copy:hover {
+    background: var(--accent);
+    color: var(--btn-text);
+}
+
+.nequi-divider {
+    position: relative;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin: 1rem 0;
+}
+.nequi-divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--glass-border);
+    z-index: 1;
+}
+.nequi-divider span {
+    background: transparent;
+    padding: 0 10px;
+    position: relative;
+    z-index: 2;
+    /* Simulate solid background matching the container */
+}
+
+.qr-placeholder {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px dashed var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.qr-dummy {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.4;
+}
+
+.qr-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-footer-text {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    opacity: 0.9;
+}
+
+/* ============================================================
+   EFECTO DE PALOMAS / PARTÍCULAS Y TRANSCISIONES
+   ============================================================ */
+#particle-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.particle-dove {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.1);
+    font-size: 2rem;
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    animation: fly-out-dove var(--duration) cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fly-out-dove {
+    0% {
+        transform: translate(-50%, -50%) scale(0.1) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale)) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+.hidden-fade {
+    opacity: 0 !important;
+    transform: scale(0.95) !important;
+    pointer-events: none !important;
+}
+
+.app-container {
+    transition: opacity 1.5s ease-in-out;
+}
+

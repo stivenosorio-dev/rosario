@@ -11,36 +11,142 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <!-- Sistema de doble imagen para crossfade suave entre misterios -->
+    <div class="bg-image-wrapper">
+        <img id="bg-imagen-a" class="bg-image active" alt="" />
+        <img id="bg-imagen-b" class="bg-image" alt="" />
+        <div class="bg-overlay"></div>
+    </div>
+    
+    <!-- ═══ CONTENEDOR DE PARTÍCULAS (PALOMAS) ═══ -->
+    <div id="particle-container"></div>
+
+    <!-- ═══ BARRA SUPERIOR FIJA: Controles y Configuración ═══ -->
+    <header class="top-bar">
+        <!-- Botón de ajustes: visible solo en móvil -->
+        <button class="settings-toggle" id="settings-toggle" title="Ajustes">⚙</button>
+        
+        <!-- Controles: en desktop se ven inline, en móvil se colapsan -->
+        <div class="top-bar-controls" id="top-bar-controls">
+            <label class="toggle-pill" title="Mostrar texto de oraciones">
+                <input type="checkbox" id="modo-principiante" checked>
+                <span>📖 Lectura</span>
+            </label>
+            <label class="toggle-pill" title="Lectura en voz alta">
+                <input type="checkbox" id="toggle-voz" checked>
+                <span>🗣️ Voz</span>
+            </label>
+            <label class="toggle-pill" title="Música ambiental celestial">
+                <input type="checkbox" id="toggle-musica" checked>
+                <span>🎵 Música</span>
+            </label>
+            <div class="top-bar-divider"></div>
+            <button id="btn-donar-top" class="btn-icon" title="Apoyar el Proyecto">💖</button>
+            <button id="btn-reiniciar" class="btn-icon" title="Reiniciar rosario">⟲</button>
+            <select id="selector-tema" class="theme-selector">
+                <option value="noche-celestial">🌙 Noche Celestial</option>
+                <option value="rosa-mistica">🌹 Rosa Mística</option>
+                <option value="pergamino-sagrado">✝️ Pergamino Sagrado</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- ═══ CONTENIDO PRINCIPAL (ocupa el viewport sin scroll) ═══ -->
     <div class="app-container">
-        <header class="app-header">
+        <!-- Título y progreso -->
+        <div class="app-header">
             <h1 class="title">Santo Rosario</h1>
             <p class="subtitle" id="misterio-dia">Cargando misterios del día...</p>
-        </header>
-        
-        <main class="rosary-container">
-            <div id="visual-rosary" class="visual-rosary">
-                <!-- Las cuentas del rosario se renderizarán aquí -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
             </div>
-            
-            <section class="glass-panel" id="oracion-panel">
-                <h2 id="paso-titulo">Iniciando...</h2>
-                <div class="oracion-content">
-                    <p id="paso-texto">Preparando el rosario para ti.</p>
-                </div>
-            </section>
-            
-            <nav class="controls">
-                <button id="btn-prev" class="btn" disabled>Anterior</button>
-                <button id="btn-next" class="btn">Comenzar</button>
-            </nav>
-        </main>
-        
-        <div class="mode-toggle">
-            <label>
-                <input type="checkbox" id="modo-principiante" checked> Modo Principiante
-            </label>
         </div>
+        
+        <!-- Cuentas visuales -->
+        <div id="visual-rosary" class="visual-rosary">
+            <!-- Las cuentas del rosario se renderizarán aquí -->
+        </div>
+        
+        <!-- Panel de oración -->
+        <section class="glass-panel" id="oracion-panel">
+            <h2 id="paso-titulo">Iniciando...</h2>
+            <div class="oracion-content">
+                <p id="paso-texto">Preparando el rosario para ti.</p>
+            </div>
+        </section>
+        
+        <!-- Navegación -->
+        <nav class="controls">
+            <button id="btn-prev" class="btn" disabled>Anterior</button>
+            <button id="btn-next" class="btn btn-primary">Comenzar</button>
+        </nav>
     </div>
+    
+    <!-- ═══ MODAL CON CAJA DE CRISTAL PARA DONACIONES ═══ -->
+    <dialog id="modal-donaciones" class="glass-modal">
+        <div class="modal-content">
+            <button id="cerrar-modal" class="modal-close">&times;</button>
+            <h3 class="modal-title">Valora nuestro Trabajo 💖</h3>
+            <p class="modal-text">
+                Esta herramienta ha sido diseñada con mucho cariño para nuestra comunidad de fe.<br><br>
+                Se mantiene completamente libre de anuncios para no interrumpir tu oración. Si este proyecto ha sido de bendición para ti, te invitamos a valorar el trabajo apoyando su mantenimiento y futuras actualizaciones.
+            </p>
+            
+            <div class="donation-options">
+                <!-- PayPal -->
+                <a href="https://paypal.me/nevitsedev" target="_blank" rel="noopener noreferrer" class="btn-donate btn-paypal">
+                    <span class="icon">💙</span> Apoyar con PayPal
+                </a>
+                
+                <!-- Nequi -->
+                <button class="btn-donate btn-nequi" id="btn-toggle-nequi">
+                    <span class="icon">🟣</span> Apoyar con Nequi
+                </button>
+            </div>
+            <p class="modal-footer-text"><i>¡Dios multiplique tu generosidad!</i></p>
+        </div>
+    </dialog>
+
+    <!-- ═══ MODAL ESPECÍFICO DE NEQUI ═══ -->
+    <dialog id="modal-nequi" class="glass-modal">
+        <div class="modal-content">
+            <button id="cerrar-modal-nequi" class="modal-close">&times;</button>
+            <h3 class="modal-title" style="color: #a200ff;">Apoyo Nequi 🟣</h3>
+            
+            <div class="nequi-modal-body" style="margin-top: 1.5rem;">
+                <p class="nequi-number">Celular: <strong id="nequi-cel">3132887965</strong> 
+                    <button class="btn-copy" id="btn-copy-nequi" title="Copiar número">📋 Copiar</button>
+                </p>
+                <p class="nequi-divider"><span>ó escanea el QR</span></p>
+                <div class="qr-placeholder">
+                    <!-- Imagen QR (Comenta el texto y descomenta la imagen cuando tengas el archivo listo) -->
+                    <!-- <img th:src="@{/img/qr_nequi.jpg}" alt="QR Nequi" class="qr-img"> -->
+                    <div class="qr-dummy">Falta <br>QR Nequi</div>
+                </div>
+            </div>
+            <p class="modal-footer-text" style="color: #d898ff;"><i>¡Gracias por tu apoyo!</i></p>
+        </div>
+    </dialog>
+    
+    <!-- ═══ MODAL DE CELEBRACIÓN (FINAL INMERSIVO) ═══ -->
+    <dialog id="modal-celebracion" class="glass-modal">
+        <div class="modal-content">
+            <h3 class="modal-title" style="font-size: 1.8rem;">Rosario Completado 🕊️</h3>
+            <p class="modal-text" style="font-size: 1.05rem; margin-top: 1rem; margin-bottom: 1.5rem;">
+                Que este sagrado momento haya sido de inmensa bendición para tu vida.<br><br>
+                <span style="opacity: 0.85; font-size: 0.95rem;">
+                Hemos creado esta obra con cariño y la mantenemos libre de publicidad dañina. Tu apoyo voluntario, por pequeño que sea, nos sostiene enormemente para seguir llegando a más almas.
+                </span>
+            </p>
+            <button class="btn btn-primary" id="btn-donar-desde-celebracion" style="width: 100%; padding: 14px; font-size: 1.1rem; border-radius: 16px; margin-bottom: 0.5rem;">
+                💖 Apoyar Este Ministerio
+            </button>
+            <button id="btn-volver-inicio" style="width: 100%; padding: 12px; font-size: 1rem; border-radius: 16px; background: transparent; border: 1px solid var(--glass-border); color: var(--text-secondary); cursor: pointer;">
+                Volver al Inicio
+            </button>
+            <p class="modal-footer-text"><i>¡Dios bendiga siempre tu generosidad!</i></p>
+        </div>
+    </dialog>
     
     <script th:src="@{/js/script.js}"></script>
 </body>

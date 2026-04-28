@@ -10,5 +10,6 @@ import java.util.List;
 @NoArgsConstructor
 public class Misterio {
     private String nombre; // ej. "La Encarnación del Hijo de Dios"
+    private String imagenUrl; // ruta local: "/img/misterios/gozoso_1.jpg"
     private List<PasoRosario> pasos;
 }
