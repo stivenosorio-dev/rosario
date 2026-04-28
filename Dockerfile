@@ -3,21 +3,18 @@
 # ============================================
 
 # --- Etapa 1: Build con Maven ---
-FROM eclipse-temurin:21-jdk AS build
+FROM maven:3.9.6-eclipse-temurin-21 AS build
 WORKDIR /app
 
-# Copiar archivos de configuración Maven primero (cache de dependencias)
+# Copiar el pom.xml primero (cache de dependencias)
 COPY pom.xml .
-COPY .mvn .mvn
-COPY mvnw .
-RUN chmod +x mvnw
 
-# Descargar dependencias (se cachea si pom.xml no cambia)
-RUN ./mvnw dependency:go-offline -B || true
+# Descargar dependencias
+RUN mvn dependency:go-offline -B || true
 
 # Copiar código fuente y compilar
 COPY src ./src
-RUN ./mvnw clean package -DskipTests -B
+RUN mvn clean package -DskipTests -B
 
 # --- Etapa 2: Runtime ligero ---
 FROM eclipse-temurin:21-jre
